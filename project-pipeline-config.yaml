@@ -3,6 +3,8 @@ project-config:
   project-description: "Helm chart that installs the Actions Runner Controller"
   project-namespace: arc-systems
   publish-targets: [ghcr]
+  argo-deploy-targets:
+    - gha-runners-controller
   pipeline-steps:
     helm-test: true
     trivy-scan: true
