@@ -2,7 +2,7 @@ apiVersion: v2
 name: gha-runners-controller
 description: "Actions Runner Controller wrapper with shared controller defaults."
 type: application
-version: 0.1.0
+version: 0.2.0-main-96e27cb-4
 appVersion: "0.14.2"
 dependencies:
   - name: gha-runner-scale-set-controller
