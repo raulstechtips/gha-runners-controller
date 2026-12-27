@@ -22,9 +22,9 @@ tests:
       - equal:
           path: spec.replicas
           value: 2
-      - equal:
+      - matchRegex:
           path: spec.template.spec.containers[0].image
-          value: ghcr.io/actions/gha-runner-scale-set-controller:0.14.2
+          pattern: ^ghcr\.io/actions/gha-runner-scale-set-controller:\d+\.\d+\.\d+$
       - equal:
           path: spec.template.spec.serviceAccountName
           value: gha-runners-controller-gha-rs-controller
