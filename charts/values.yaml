@@ -2,9 +2,6 @@
 gha-runner-scale-set-controller:
   # Two replicas enable upstream leader election.
   replicaCount: 2
-  image:
-    # Must match the version of the upstream chart. An older image rejects new flags and does not start.
-    tag: "0.15.1"
   resources:
     limits:
       cpu: 100m

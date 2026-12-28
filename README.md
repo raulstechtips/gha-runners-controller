@@ -26,7 +26,7 @@ The upstream values object stays open; unknown wrapper-level keys are rejected.
 | Key below the dependency | Wrapper default | Reason |
 | --- | --- | --- |
 | `replicaCount` | `2` | Keep leader election and a standby replica. |
-| `image.tag` | `0.15.1` | Must match the upstream chart version. |
+| `image` | Unset | The upstream chart selects the image of its own version. |
 | `resources.requests` | CPU `10m`, memory `128Mi` | Keep live requests. |
 | `resources.limits` | CPU `100m`, memory `256Mi` | Keep live limits. |
 | `affinity` | Required pod anti-affinity by hostname | Keep replicas on different nodes. |
@@ -40,8 +40,9 @@ secret, or other optional objects.
 
 ## Upgrades
 
-Update the dependency version and image tag together. The `gha-runners` chart must
-use the same minor version: the controller deletes runner scale sets of another one.
+Update the dependency version. The upstream chart selects the matching image.
+The `gha-runners` chart must use the same minor version: the controller deletes
+runner scale sets of another one.
 Generate `Chart.lock` with Helm, run the local checks, then render with the
 environment values and compare against the existing Application. Include CRDs in
 the adoption render:
@@ -66,7 +67,7 @@ mkdir -p "$TMPDIR"
 - Upstream sets `terminationGracePeriodSeconds` to `35` by default since 0.15, so the
   wrapper does not set it.
 - The environment runner namespace stays in apps/dev. Replica count, resource
-  settings, image, affinity, and logging stay in shared defaults.
+  settings, affinity, and logging stay in shared defaults.
 - Parity results and local check output are in
   `../.omo/evidence/wrappers/arc-controller/`.
 - The environment render matches all 14 live tracked objects, including the four

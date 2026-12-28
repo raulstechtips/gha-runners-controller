@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - [DEVSECOPS-31](https://raulstechtips.atlassian.net/browse/DEVSECOPS-31)
-  - Upgrade the controller image from `0.14.2` to `0.15.1`, because the new chart uses flags that the old image rejects.
+  - Remove the image tag from the values, so that the controller always uses the image version of the upstream chart.
 
 - Dependency updates
   - Upgrade the `gha-runner-scale-set-controller` chart from `0.14.2` to `0.15.1`.
