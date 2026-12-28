@@ -47,8 +47,10 @@ tests:
             - --leader-election-id=gha-runners-controller-gha-rs-controller
             - --log-level=info
             - --log-format=json
-            - --runner-max-concurrent-reconciles=2
-            - --update-strategy=immediate
+            - --autoscaling-runner-set-max-concurrent-reconciles=2
+            - --autoscaling-listener-max-concurrent-reconciles=2
+            - --ephemeral-runner-set-max-concurrent-reconciles=2
+            - --ephemeral-runner-max-concurrent-reconciles=4
             - --listener-metrics-addr=0
             - --listener-metrics-endpoint=
             - --metrics-addr=0
@@ -65,7 +67,7 @@ tests:
               topologyKey: kubernetes.io/hostname
       - equal:
           path: spec.template.spec.terminationGracePeriodSeconds
-          value: 10
+          value: 35
   - it: keeps the upstream service account identity
     template: charts/gha-runner-scale-set-controller/templates/serviceaccount.yaml
     asserts:

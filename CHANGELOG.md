@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [DEVSECOPS-31](https://raulstechtips.atlassian.net/browse/DEVSECOPS-31)
+  - Upgrade the controller image from `0.14.2` to `0.15.1`, because the new chart uses flags that the old image rejects.
+
 - Dependency updates
   - Upgrade the `gha-runner-scale-set-controller` chart from `0.14.2` to `0.15.1`.
 
@@ -19,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - [DEVSECOPS-31](https://raulstechtips.atlassian.net/browse/DEVSECOPS-31)
+  - Update the chart tests for the new concurrency flags and the 35-second grace period of the upstream chart.
   - Check the image name in the chart tests, but not its exact version. A version update no longer fails the tests.
 
 ## [0.1.0] - 2026-11-08
