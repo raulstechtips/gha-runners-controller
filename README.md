@@ -3,7 +3,7 @@
 ## Purpose
 
 This values-only wrapper installs the upstream Actions Runner Controller chart
-`gha-runner-scale-set-controller` at version `0.14.2`. It keeps the live controller
+`gha-runner-scale-set-controller`. It keeps the live controller
 settings without a copy of the upstream templates. CI publishes it to GHCR.
 
 ## Before first install
@@ -26,12 +26,12 @@ The upstream values object stays open; unknown wrapper-level keys are rejected.
 | Key below the dependency | Wrapper default | Reason |
 | --- | --- | --- |
 | `replicaCount` | `2` | Keep leader election and a standby replica. |
-| `image.tag` | `0.14.2` | Keep the live image. |
+| `image` | Unset | The upstream chart selects the image of its own version. |
 | `resources.requests` | CPU `10m`, memory `128Mi` | Keep live requests. |
 | `resources.limits` | CPU `100m`, memory `256Mi` | Keep live limits. |
 | `affinity` | Required pod anti-affinity by hostname | Keep replicas on different nodes. |
 | `flags.logLevel` / `flags.logFormat` | `info` / `json` | Keep live logging. |
-| `flags.runnerMaxConcurrentReconciles` | Upstream `2` | No override is needed. |
+| `flags.*MaxConcurrentReconciles` | Upstream defaults | No override is needed. |
 | `flags.watchSingleNamespace` | Unset | Set to `arc-runners` in apps/dev. |
 
 The namespace controls both the controller argument and upstream watch RBAC.
@@ -40,9 +40,12 @@ secret, or other optional objects.
 
 ## Upgrades
 
-Update the dependency version and image tag together. Generate `Chart.lock` with
-Helm, run the local checks, then render with the environment values and compare
-against the existing Application. Include CRDs in the adoption render:
+Update the dependency version. The upstream chart selects the matching image.
+The `gha-runners` chart must use the same minor version: the controller deletes
+runner scale sets of another one.
+Generate `Chart.lock` with Helm, run the local checks, then render with the
+environment values and compare against the existing Application. Include CRDs in
+the adoption render:
 
 ```sh
 export TMPDIR=/tmp/ulw-wrappers/gha-runners-controller
@@ -61,12 +64,10 @@ mkdir -p "$TMPDIR"
 - The Application moves from project `default` and the kustomize-envsubst plugin
   to project `platform` and two Helm/value sources. Sync stays manual.
   Live has no ignoreDifferences rules to carry.
-- Upstream 0.14.2 hardcodes `terminationGracePeriodSeconds: 10` in its Deployment.
-  The old values file set `35`, but upstream ignores the value and live also uses
-  `10`, so the wrapper does not carry it. A 35-second grace period needs a future
-  upstream change.
+- Upstream sets `terminationGracePeriodSeconds` to `35` by default since 0.15, so the
+  wrapper does not set it.
 - The environment runner namespace stays in apps/dev. Replica count, resource
-  settings, image, affinity, and logging stay in shared defaults.
+  settings, affinity, and logging stay in shared defaults.
 - Parity results and local check output are in
   `../.omo/evidence/wrappers/arc-controller/`.
 - The environment render matches all 14 live tracked objects, including the four

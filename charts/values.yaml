@@ -2,9 +2,6 @@
 gha-runner-scale-set-controller:
   # Two replicas enable upstream leader election.
   replicaCount: 2
-  image:
-    # Pin the live controller image independently of future chart upgrades.
-    tag: "0.14.2"
   resources:
     limits:
       cpu: 100m
@@ -24,4 +21,4 @@ gha-runner-scale-set-controller:
   flags:
     logLevel: info
     logFormat: json
-    # runnerMaxConcurrentReconciles stays at the upstream default of 2.
+    # The four *MaxConcurrentReconciles flags stay at the upstream defaults.
