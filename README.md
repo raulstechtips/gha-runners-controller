@@ -3,7 +3,7 @@
 ## Purpose
 
 This values-only wrapper installs the upstream Actions Runner Controller chart
-`gha-runner-scale-set-controller` at version `0.15.1`. It keeps the live controller
+`gha-runner-scale-set-controller`. It keeps the live controller
 settings without a copy of the upstream templates. CI publishes it to GHCR.
 
 ## Before first install

@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - [DEVSECOPS-31](https://raulstechtips.atlassian.net/browse/DEVSECOPS-31)
+  - Remove `appVersion` from `Chart.yaml`. Only the version of the upstream chart is set.
   - Remove the image tag from the values, so that the controller always uses the image version of the upstream chart.
 
 - Dependency updates
